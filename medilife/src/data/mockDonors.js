@@ -1,0 +1,233 @@
+/**
+ * MedLife City-Wise Blood Donors Dataset
+ * Features privacy-safe contact reveal mechanics and eligibility flags.
+ */
+
+export const BLOOD_GROUPS = ["All", "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
+
+export const mockDonors = [
+  {
+    id: "don-01",
+    name: "Vikram Malhotra",
+    bloodGroup: "O+",
+    city: "Mumbai",
+    area: "Andheri West",
+    phoneMasked: "+91 9820X-XXXX1",
+    phoneFull: "+91 98201 44581",
+    available: true,
+    lastDonatedDate: "2024-08-14",
+    totalDonations: 7,
+    eligibilityStatus: "Eligible to Donate",
+    contactRequested: false
+  },
+  {
+    id: "don-02",
+    name: "Ayesha Sheikh",
+    bloodGroup: "B+",
+    city: "Delhi NCR",
+    area: "Rohini Sector 14",
+    phoneMasked: "+91 9811X-XXXX4",
+    phoneFull: "+91 98112 87654",
+    available: true,
+    lastDonatedDate: "2024-07-20",
+    totalDonations: 4,
+    eligibilityStatus: "Eligible to Donate",
+    contactRequested: false
+  },
+  {
+    id: "don-03",
+    name: "Karthik Ranganathan",
+    bloodGroup: "O-", // Rare universal red cell donor
+    city: "Bangalore",
+    area: "HSR Layout",
+    phoneMasked: "+91 9740X-XXXX8",
+    phoneFull: "+91 97405 91828",
+    available: true,
+    lastDonatedDate: "2024-06-10",
+    totalDonations: 12,
+    eligibilityStatus: "Universal Donor (High Priority)",
+    contactRequested: false
+  },
+  {
+    id: "don-04",
+    name: "Sneha Nair",
+    bloodGroup: "A+",
+    city: "Chennai",
+    area: "T. Nagar",
+    phoneMasked: "+91 9444X-XXXX2",
+    phoneFull: "+91 94443 65432",
+    available: true,
+    lastDonatedDate: "2024-09-02",
+    totalDonations: 3,
+    eligibilityStatus: "Eligible to Donate",
+    contactRequested: false
+  },
+  {
+    id: "don-05",
+    name: "Tanmay Joshi",
+    bloodGroup: "AB+", // Universal plasma recipient
+    city: "Pune",
+    area: "Kothrud",
+    phoneMasked: "+91 9850X-XXXX9",
+    phoneFull: "+91 98502 11989",
+    available: false,
+    lastDonatedDate: "2024-10-05",
+    totalDonations: 5,
+    eligibilityStatus: "Cooldown Period (30 days remaining)",
+    contactRequested: false
+  },
+  {
+    id: "don-06",
+    name: "Farhan Qureshi",
+    bloodGroup: "AB-", // Extremely rare
+    city: "Hyderabad",
+    area: "Gachibowli",
+    phoneMasked: "+91 9849X-XXXX7",
+    phoneFull: "+91 98491 55677",
+    available: true,
+    lastDonatedDate: "2024-05-18",
+    totalDonations: 9,
+    eligibilityStatus: "Rare Blood Group (Eligible)",
+    contactRequested: false
+  },
+  {
+    id: "don-07",
+    name: "Debolina Mukherjee",
+    bloodGroup: "B-",
+    city: "Kolkata",
+    area: "New Town",
+    phoneMasked: "+91 9830X-XXXX3",
+    phoneFull: "+91 98304 77213",
+    available: true,
+    lastDonatedDate: "2024-08-28",
+    totalDonations: 6,
+    eligibilityStatus: "Eligible to Donate",
+    contactRequested: false
+  },
+  {
+    id: "don-08",
+    name: "Chirag Patel",
+    bloodGroup: "A-",
+    city: "Ahmedabad",
+    area: "Bodakdev",
+    phoneMasked: "+91 9825X-XXXX5",
+    phoneFull: "+91 98253 44105",
+    available: true,
+    lastDonatedDate: "2024-07-12",
+    totalDonations: 8,
+    eligibilityStatus: "Eligible to Donate",
+    contactRequested: false
+  },
+  {
+    id: "don-09",
+    name: "Meera Sen",
+    bloodGroup: "O+",
+    city: "Bangalore",
+    area: "Whitefield",
+    phoneMasked: "+91 9980X-XXXX1",
+    phoneFull: "+91 99801 88321",
+    available: true,
+    lastDonatedDate: "2024-09-15",
+    totalDonations: 2,
+    eligibilityStatus: "Eligible to Donate",
+    contactRequested: false
+  },
+  {
+    id: "don-10",
+    name: "Naveen Aggarwal",
+    bloodGroup: "B+",
+    city: "Delhi NCR",
+    area: "Gurugram Phase 4",
+    phoneMasked: "+91 9910X-XXXX6",
+    phoneFull: "+91 99108 33456",
+    available: true,
+    lastDonatedDate: "2024-06-25",
+    totalDonations: 11,
+    eligibilityStatus: "Eligible to Donate",
+    contactRequested: false
+  },
+  {
+    id: "don-11",
+    name: "Rhea Fernandes",
+    bloodGroup: "O-",
+    city: "Mumbai",
+    area: "Bandra West",
+    phoneMasked: "+91 9821X-XXXX0",
+    phoneFull: "+91 98212 99010",
+    available: true,
+    lastDonatedDate: "2024-05-30",
+    totalDonations: 14,
+    eligibilityStatus: "Universal Donor (High Priority)",
+    contactRequested: false
+  },
+  {
+    id: "don-12",
+    name: "Harish Reddy",
+    bloodGroup: "A+",
+    city: "Hyderabad",
+    area: "Madhapur",
+    phoneMasked: "+91 9701X-XXXX5",
+    phoneFull: "+91 97011 44325",
+    available: false,
+    lastDonatedDate: "2024-10-10",
+    totalDonations: 4,
+    eligibilityStatus: "Recently Donated (Rest Period)",
+    contactRequested: false
+  },
+  {
+    id: "don-13",
+    name: "Pooja Kulkarni",
+    bloodGroup: "B-",
+    city: "Pune",
+    area: "Viman Nagar",
+    phoneMasked: "+91 9422X-XXXX8",
+    phoneFull: "+91 94220 77128",
+    available: true,
+    lastDonatedDate: "2024-07-04",
+    totalDonations: 5,
+    eligibilityStatus: "Eligible to Donate",
+    contactRequested: false
+  },
+  {
+    id: "don-14",
+    name: "Gautam Iyer",
+    bloodGroup: "AB+",
+    city: "Chennai",
+    area: "Adyar",
+    phoneMasked: "+91 9840X-XXXX3",
+    phoneFull: "+91 98401 22893",
+    available: true,
+    lastDonatedDate: "2024-08-01",
+    totalDonations: 7,
+    eligibilityStatus: "Eligible to Donate",
+    contactRequested: false
+  },
+  {
+    id: "don-15",
+    name: "Subhashis Roy",
+    bloodGroup: "A-",
+    city: "Kolkata",
+    area: "Ballygunge",
+    phoneMasked: "+91 9831X-XXXX9",
+    phoneFull: "+91 98314 66789",
+    available: true,
+    lastDonatedDate: "2024-06-19",
+    totalDonations: 6,
+    eligibilityStatus: "Eligible to Donate",
+    contactRequested: false
+  },
+  {
+    id: "don-16",
+    name: "Jignesh Shah",
+    bloodGroup: "O+",
+    city: "Ahmedabad",
+    area: "Navrangpura",
+    phoneMasked: "+91 9898X-XXXX4",
+    phoneFull: "+91 98982 55434",
+    available: true,
+    lastDonatedDate: "2024-08-11",
+    totalDonations: 8,
+    eligibilityStatus: "Eligible to Donate",
+    contactRequested: false
+  }
+];

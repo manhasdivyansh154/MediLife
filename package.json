@@ -1,0 +1,10 @@
+{
+  "name": "fee-project-root",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix medilife run dev",
+    "build": "npm --prefix medilife run build",
+    "preview": "npm --prefix medilife run preview"
+  }
+}
