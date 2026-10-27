@@ -1,3 +1,4 @@
+
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 
 const EmergencyContext = createContext(null);
@@ -5,9 +6,9 @@ const EmergencyContext = createContext(null);
 const DEFAULT_CONTACTS = [
   {
     id: 'em-01',
-    name: 'Rajesh Sharma',
-    phone: '+91 98201 11223',
-    relationship: 'Father',
+    name: 'Parvin kumar choudhary',
+    phone: '+91 9877486768 ',
+    relationship: 'Brother',
     priority: 'Primary',
     isPrimary: true
   },

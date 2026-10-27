@@ -138,9 +138,17 @@
   border-radius: 50%;
 }
 
-.mockup-dot.red { background: #FF5F56; }
-.mockup-dot.yellow { background: #FFBD2E; }
-.mockup-dot.green { background: #27C93F; }
+.mockup-dot.red {
+  background: #FF5F56;
+}
+
+.mockup-dot.yellow {
+  background: #FFBD2E;
+}
+
+.mockup-dot.green {
+  background: #27C93F;
+}
 
 .mockup-status-live {
   font-size: 0.7rem;
@@ -344,9 +352,11 @@
     grid-template-columns: 1fr;
     gap: 2.5rem;
   }
+
   .steps-grid {
     grid-template-columns: 1fr;
   }
+
   .stats-grid-row {
     grid-template-columns: 1fr 1fr;
   }

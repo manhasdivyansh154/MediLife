@@ -1,4 +1,5 @@
 import React from 'react';
+
 import { ShieldAlert, Radio } from 'lucide-react';
 import { useEmergency } from '../../context/EmergencyContext';
 import { useTripleClick } from '../../hooks/useTripleClick';
